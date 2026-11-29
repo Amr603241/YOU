@@ -1,0 +1,147 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.keys().hasOnly([
+               'userId', 'displayName', 'preferredQuality', 'sponsorSkipEnabled',
+               'sponsorCategories', 'preferredSourceType', 'customInstanceUrl',
+               'createdAt', 'updatedAt'
+             ]) &&
+             data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() <= 120 &&
+             data.preferredQuality in ['auto', '1080p', '720p', '480p', '360p'] &&
+             data.sponsorSkipEnabled is bool &&
+             data.sponsorCategories is list && data.sponsorCategories.size() <= 8 &&
+             data.preferredSourceType in ['auto', 'piped', 'invidious'] &&
+             data.customInstanceUrl is string && data.customInstanceUrl.size() <= 250 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSubscription(data) {
+      return data.keys().hasOnly([
+               'channelName', 'channelAvatarUrl', 'subscriberCountText', 'createdAt'
+             ]) &&
+             data.channelName is string && data.channelName.size() >= 1 && data.channelName.size() <= 150 &&
+             data.channelAvatarUrl is string && data.channelAvatarUrl.size() <= 500 &&
+             data.subscriberCountText is string && data.subscriberCountText.size() <= 60 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidWatchHistoryItem(data) {
+      return data.keys().hasOnly([
+               'title', 'channelId', 'channelName', 'thumbnailUrl',
+               'durationSeconds', 'positionSeconds', 'watchedAt'
+             ]) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 250 &&
+             data.channelId is string && data.channelId.size() <= 100 &&
+             data.channelName is string && data.channelName.size() >= 1 && data.channelName.size() <= 150 &&
+             data.thumbnailUrl is string && data.thumbnailUrl.size() <= 500 &&
+             data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 864000 &&
+             data.positionSeconds is int && data.positionSeconds >= 0 && data.positionSeconds <= 864000 &&
+             isValidTimestamp(data.watchedAt);
+    }
+
+    function isValidFavoriteVideo(data) {
+      return data.keys().hasOnly([
+               'title', 'channelId', 'channelName', 'thumbnailUrl',
+               'durationSeconds', 'createdAt'
+             ]) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 250 &&
+             data.channelId is string && data.channelId.size() <= 100 &&
+             data.channelName is string && data.channelName.size() >= 1 && data.channelName.size() <= 150 &&
+             data.thumbnailUrl is string && data.thumbnailUrl.size() <= 500 &&
+             data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 864000 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidUserPlaylist(data) {
+      return data.keys().hasOnly([
+               'name', 'description', 'itemCount', 'createdAt', 'updatedAt'
+             ]) &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.description is string && data.description.size() <= 300 &&
+             data.itemCount is int && data.itemCount >= 0 && data.itemCount <= 5000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPlaylistVideoItem(data) {
+      return data.keys().hasOnly([
+               'title', 'channelId', 'channelName', 'thumbnailUrl',
+               'durationSeconds', 'addedAt'
+             ]) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 250 &&
+             data.channelId is string && data.channelId.size() <= 100 &&
+             data.channelName is string && data.channelName.size() >= 1 && data.channelName.size() <= 150 &&
+             data.thumbnailUrl is string && data.thumbnailUrl.size() <= 500 &&
+             data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 864000 &&
+             isValidTimestamp(data.addedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidId(userId) && isValidUserPreferences(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+                       isValidUserPreferences(request.resource.data, userId) &&
+                       request.resource.data.userId == resource.data.userId &&
+                       request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+
+      match /subscriptions/{channelId} {
+        allow get, list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(channelId) && isValidSubscription(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /history/{videoId} {
+        allow get, list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(videoId) && isValidWatchHistoryItem(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /favorites/{videoId} {
+        allow get, list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(videoId) && isValidFavoriteVideo(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /playlists/{playlistId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(playlistId) && isValidUserPlaylist(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidUserPlaylist(request.resource.data) &&
+                         request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId);
+
+        match /items/{videoId} {
+          allow get, list: if isOwner(userId);
+          allow create, update: if isOwner(userId) && isValidId(videoId) && isValidPlaylistVideoItem(request.resource.data);
+          allow delete: if isOwner(userId);
+        }
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

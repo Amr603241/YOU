@@ -1,0 +1,6 @@
+{
+  "name": "صافي بلاي",
+  "description": "تطبيق مشاهدة فيديوهات بدون إعلانات مع التشغيل في الخلفية والنافذة العائمة والمزامنة السحابية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

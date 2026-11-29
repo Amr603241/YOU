@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">صافي بلاي</string>
+    <string name="app_tagline">مشاهدة نقية بلا إعلانات مع تشغيل بالخلفية ومزامنة سحابية</string>
+    <string name="sign_in_with_google">تسجيل الدخول بحساب جوجل</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_search">البحث</string>
+    <string name="nav_library">المكتبة</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="tab_trending">الرائج</string>
+    <string name="tab_subscriptions">الاشتراكات</string>
+    <string name="search_hint">ابحث عن فيديو أو قناة أو الصق رابط يوتيوب...</string>
+    <string name="sponsor_skipped_toast">تم تخطي مقطع %1$s تلقائياً</string>
+    <string name="undo">تراجع</string>
+    <string name="skip_now">تخطي المقطع</string>
+    <string name="pip_mode">نافذة عائمة</string>
+    <string name="background_audio">صوت بالخلفية</string>
+    <string name="quality_label">الدقة</string>
+    <string name="speed_label">السرعة</string>
+    <string name="subscribe">اشتراك</string>
+    <string name="subscribed">مشترك</string>
+    <string name="favorite">مفضلة</string>
+    <string name="add_to_playlist">إضافة لقائمة</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="create_playlist">إنشاء قائمة تشغيل</string>
+    <string name="empty_history">سجل المشاهدة فارغ</string>
+    <string name="empty_favorites">لا توجد فيديوهات في المفضلة بعد</string>
+    <string name="empty_playlists">لم تقم بإنشاء قوائم تشغيل بعد</string>
+    <string name="empty_subscriptions">لا توجد اشتراكات حالياً</string>
+    <string name="cd_app_logo">شعار صافي بلاي</string>
+    <string name="cd_play_pause">تشغيل أو إيقاف مؤقت</string>
+    <string name="cd_close_player">تصغير المشغل</string>
+    <string name="cd_expand_player">توسيع المشغل</string>
+    <string name="cd_back">رجوع</string>
+</resources>

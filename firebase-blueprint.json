@@ -1,0 +1,268 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User profile and playback/SponsorBlock preferences stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the signed-in user."
+        },
+        "preferredQuality": {
+          "type": "string",
+          "enum": ["auto", "1080p", "720p", "480p", "360p"],
+          "description": "Default streaming video resolution."
+        },
+        "sponsorSkipEnabled": {
+          "type": "boolean",
+          "description": "Whether SponsorBlock automatic skipping is enabled."
+        },
+        "sponsorCategories": {
+          "type": "array",
+          "description": "Enabled SponsorBlock categories (up to 8 entries)."
+        },
+        "preferredSourceType": {
+          "type": "string",
+          "enum": ["auto", "piped", "invidious"],
+          "description": "Preferred open-source YouTube proxy protocol."
+        },
+        "customInstanceUrl": {
+          "type": "string",
+          "description": "Optional custom Piped or Invidious base URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredQuality",
+        "sponsorSkipEnabled",
+        "sponsorCategories",
+        "preferredSourceType",
+        "customInstanceUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "A subscribed YouTube channel saved under the user's account.",
+      "type": "object",
+      "properties": {
+        "channelName": {
+          "type": "string",
+          "description": "Channel display title."
+        },
+        "channelAvatarUrl": {
+          "type": "string",
+          "description": "Channel avatar image URL."
+        },
+        "subscriberCountText": {
+          "type": "string",
+          "description": "Formatted subscriber count string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Subscription timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["channelName", "channelAvatarUrl", "subscriberCountText", "createdAt"]
+    },
+    "WatchHistoryItem": {
+      "title": "WatchHistoryItem",
+      "description": "Watched video record with resume playback position.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Video title."
+        },
+        "channelId": {
+          "type": "string",
+          "description": "YouTube channel ID."
+        },
+        "channelName": {
+          "type": "string",
+          "description": "Channel display name."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Video thumbnail URL."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Total video duration in seconds."
+        },
+        "positionSeconds": {
+          "type": "integer",
+          "description": "Last watched playback position in seconds."
+        },
+        "watchedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last watched timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "title",
+        "channelId",
+        "channelName",
+        "thumbnailUrl",
+        "durationSeconds",
+        "positionSeconds",
+        "watchedAt"
+      ]
+    },
+    "FavoriteVideo": {
+      "title": "FavoriteVideo",
+      "description": "A bookmarked/favorite video.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Video title."
+        },
+        "channelId": {
+          "type": "string",
+          "description": "YouTube channel ID."
+        },
+        "channelName": {
+          "type": "string",
+          "description": "Channel display name."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Video thumbnail URL."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Total video duration in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Favorited timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "title",
+        "channelId",
+        "channelName",
+        "thumbnailUrl",
+        "durationSeconds",
+        "createdAt"
+      ]
+    },
+    "UserPlaylist": {
+      "title": "UserPlaylist",
+      "description": "A custom user-created playlist.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Playlist title."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional short playlist description."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Number of videos in the playlist."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["name", "description", "itemCount", "createdAt", "updatedAt"]
+    },
+    "PlaylistVideoItem": {
+      "title": "PlaylistVideoItem",
+      "description": "A video entry inside a user playlist.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Video title."
+        },
+        "channelId": {
+          "type": "string",
+          "description": "YouTube channel ID."
+        },
+        "channelName": {
+          "type": "string",
+          "description": "Channel display name."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Video thumbnail URL."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Total video duration in seconds."
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Added timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "title",
+        "channelId",
+        "channelName",
+        "thumbnailUrl",
+        "durationSeconds",
+        "addedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Per-user profile and playback settings."
+    },
+    "/users/{userId}/subscriptions/{channelId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Per-user subscribed YouTube channels."
+    },
+    "/users/{userId}/history/{videoId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryItem" },
+      "description": "Per-user watch history with resume positions."
+    },
+    "/users/{userId}/favorites/{videoId}": {
+      "schema": { "$ref": "#/entities/FavoriteVideo" },
+      "description": "Per-user favorite videos."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylist" },
+      "description": "Per-user custom playlists."
+    },
+    "/users/{userId}/playlists/{playlistId}/items/{videoId}": {
+      "schema": { "$ref": "#/entities/PlaylistVideoItem" },
+      "description": "Videos belonging to a user playlist."
+    }
+  }
+}
